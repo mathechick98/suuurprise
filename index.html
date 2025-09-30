@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retro 90s Desktop</title>
+  <link rel="stylesheet" href="./retro.css" />
+</head>
+<body>
+  <div id="desktop" class="desktop" aria-label="Retro desktop" tabindex="0">
+    <!-- Desktop Icon -->
+    <div class="icon" id="icon-photos" tabindex="0" role="button" aria-label="Open Photos" title="Photos">
+      <div class="icon-img" aria-hidden="true">📷</div>
+      <div class="icon-label">Photos</div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+      <button class="start-btn" aria-label="Start">Start</button>
+      <div class="taskbar-sep"></div>
+      <div class="taskbar-clock" id="taskbar-clock">00:00</div>
+    </div>
+
+    <!-- Photos Window -->
+    <div id="photos-window" class="window" hidden>
+      <div class="titlebar">
+        <div class="titlebar-left"><span class="title">Photos</span></div>
+        <div class="titlebar-right">
+          <button class="btn win-btn" data-action="min" aria-label="Minimize">_</button>
+          <button class="btn win-btn" data-action="max" aria-label="Maximize">▢</button>
+          <button class="btn win-btn" data-action="close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div id="photo-grid" class="photo-grid" aria-live="polite"></div>
+      </div>
+    </div>
+
+      <!-- Desktop Icon: Music -->
+<div class="icon" id="icon-music" tabindex="0" role="button" aria-label="Open Music" title="Music" style="top: 120px; left: 40px;">
+  <div class="icon-img" aria-hidden="true">🎵</div>
+  <div class="icon-label">Music</div>
+</div>
+
+<!-- Music Window -->
+<div id="music-window" class="window" hidden>
+  <div class="titlebar">
+    <div class="titlebar-left"><span class="title">Spotify</span></div>
+    <div class="titlebar-right">
+      <button class="btn win-btn" data-action="min" aria-label="Minimize">_</button>
+      <button class="btn win-btn" data-action="max" aria-label="Maximize">▢</button>
+      <button class="btn win-btn" data-action="close" aria-label="Close">✕</button>
+    </div>
+  </div>
+  <div class="window-body" style="padding:0;">
+    <iframe
+      id="spotify-frame"
+      style="border:0; width:100%; height:100%;"
+      src="https://open.spotify.com/embed/playlist/2g6q3d5K8ikFkl9X0ARvwt?utm_source=generator"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+      title="Spotify playlist">
+    </iframe>
+  </div>
+</div>
+
+
+    <!-- Lightbox Viewer -->
+    <div id="viewer" class="viewer" hidden>
+      <img id="viewer-img" alt="Photo viewer" />
+    </div>
+
+    <!-- Screensaver -->
+      <div id="screensaver" class="screensaver" hidden>
+        <img id="screensaver-logo" class="ss-logo" src="./assets/screensaver.png" alt="Screensaver logo" />
+      </div>
+
+  </div>
+
+  <script defer src="./retro.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+:root {
+  --bg: #018281;              /* teal wallpaper */
+  --text: #111;
+  --win-face: #c0c0c0;        /* classic 95 grey */
+  --win-edge-light: #ffffff;
+  --win-edge-shadow: #808080;
+  --win-edge-dark: #404040;
+  --taskbar: #c0c0c0;
+  --taskbar-shadow: #808080;
+}
+/* Make the HTML 'hidden' attribute actually hide things, even with our styles */
+[hidden] { display: none !important; }
+
+.screensaver { position: fixed; inset: 0; background: #000; z-index: 9999; }
+.ss-logo {
+  position: absolute;
+  max-width: 240px;   /* tweak size as you like */
+  max-height: 120px;
+  user-select: none;
+  pointer-events: none; /* clicks pass through to the overlay */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Tahoma, "MS Sans Serif", Verdana, system-ui, sans-serif;
+  color: #fff;
+}
+
+.desktop {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.05) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.05) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+  overflow: hidden;
+}
+
+/* Icon */
+.icon {
+  position: absolute;
+  top: 40px; left: 40px;
+  width: 72px;
+  user-select: none;
+  text-align: center;
+  cursor: default;
+  outline: none;
+}
+.icon-img { font-size: 38px; filter: drop-shadow(1px 1px 0 #0007); }
+.icon-label {
+  margin-top: 6px; font-size: 13px; color: #fff; text-shadow: 1px 1px 0 #000;
+}
+.icon:focus .icon-label, .icon:hover .icon-label { background: rgba(0,0,0,0.2); }
+
+/* Window */
+.window {
+  position: absolute;
+  top: 120px; left: 120px;
+  width: 560px; height: 380px;
+  background: var(--win-face);
+  color: var(--text);
+  border: 2px solid var(--win-edge-dark);
+  box-shadow:
+    inset -1px -1px 0 var(--win-edge-dark),
+    inset  1px  1px 0 var(--win-edge-light),
+    inset -2px -2px 0 var(--win-edge-shadow),
+    inset  2px  2px 0 var(--win-edge-light);
+}
+.titlebar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(#000080, #000060);
+  color: #fff; padding: 3px 4px; cursor: move;
+}
+.titlebar .title { font-weight: bold; }
+.win-btn {
+  width: 22px; height: 20px; margin-left: 2px;
+  border: 1px solid var(--win-edge-dark);
+  background: var(--win-face);
+  box-shadow: inset -1px -1px 0 var(--win-edge-dark), inset 1px 1px 0 var(--win-edge-light);
+  cursor: pointer;
+}
+.window-body { padding: 8px; height: calc(100% - 26px); overflow: auto; background: #fff; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.photo-grid img { width: 100%; height: 100px; object-fit: cover; border: 2px solid #999; cursor: zoom-in; }
+
+/* Taskbar */
+.taskbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+  background: var(--taskbar); border-top: 2px solid var(--taskbar-shadow);
+  display: flex; align-items: center; padding: 0 6px; color: #000;
+}
+.start-btn {
+  height: 26px; min-width: 64px; border: 1px solid var(--win-edge-dark);
+  background: var(--win-face);
+  box-shadow: inset -1px -1px 0 var(--win-edge-dark), inset 1px 1px 0 var(--win-edge-light);
+  cursor: pointer;
+}
+.taskbar-sep { flex: 1; }
+.taskbar-clock { font-variant-numeric: tabular-nums; }
+
+/* Viewer */
+.viewer { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: grid; place-items: center; z-index: 50; }
+.viewer img { max-width: 90vw; max-height: 80vh; box-shadow: 0 0 0 4px #fff; }
+
+/* Screensaver */
+.screensaver { position: fixed; inset: 0; background: #000; z-index: 9999; }
+.dvd { position: absolute; width: 120px; height: 60px; background: #222; color: #eee; display: grid; place-items: center; font-weight: 700; letter-spacing: 2px; border: 2px solid #666; }
